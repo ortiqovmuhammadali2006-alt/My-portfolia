@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xizmat — Sardor Rahimov</title>
+  <meta name="description" content="Sardor Rahimov xizmatlari haqida batafsil ma'lumot va buyurtma berish." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>" />
+  <style>
+    /* ---- SERVICE PAGE ---- */
+    .service-page-hero {
+      padding: 140px 0 80px;
+      background: var(--bg);
+      position: relative;
+      overflow: hidden;
+    }
+    .service-page-hero::before {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--primary), transparent);
+      top: -150px; right: -150px;
+      filter: blur(90px);
+      opacity: 0.25;
+      pointer-events: none;
+    }
+    .service-hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .service-big-icon {
+      width: 100px; height: 100px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      border-radius: var(--radius);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 30px rgba(124,58,237,0.4);
+    }
+    .service-hero-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, var(--primary-light), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .service-hero-desc {
+      font-size: 1.1rem;
+      color: var(--text2);
+      line-height: 1.8;
+      margin-bottom: 28px;
+    }
+    .service-price-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      color: var(--primary-light);
+      padding: 10px 20px;
+      border-radius: 99px;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    /* Features grid */
+    .service-features-section {
+      padding: 80px 0;
+      background: var(--bg2);
+    }
+    .service-features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      margin-top: 40px;
+    }
+    .svc-feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: all var(--transition);
+    }
+    .svc-feature-card:hover {
+      border-color: var(--primary-light);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+    .svc-feature-icon {
+      font-size: 2rem;
+    }
+    .svc-feature-card h4 {
+      font-size: 1rem;
+      color: var(--text);
+    }
+    .svc-feature-card p {
+      font-size: 0.875rem;
+      color: var(--text2);
+      line-height: 1.6;
+    }
+
+    /* Package cards */
+    .service-packages-section {
+      padding: 80px 0;
+      background: var(--bg);
+    }
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      margin-top: 40px;
+    }
+    .package-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: all var(--transition);
+      position: relative;
+    }
+    .package-card.popular {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(124,58,237,0.12);
+    }
+    .package-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .popular-badge {
+      position: absolute;
+      top: -14px; left: 50%; transform: translateX(-50%);
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 16px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+    .package-name { font-size: 1.1rem; font-weight: 700; color: var(--text); }
+    .package-price {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--primary-light), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .package-price span { font-size: 0.9rem; font-weight: 400; color: var(--text3); -webkit-text-fill-color: var(--text3); }
+    .package-features {
+      display: flex; flex-direction: column; gap: 10px;
+      flex: 1;
+    }
+    .package-features li {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.875rem; color: var(--text2);
+    }
+    .package-features li::before { content: '✓'; color: var(--primary); font-weight: 700; }
+
+    /* Order Form */
+    .order-section {
+      padding: 80px 0;
+      background: var(--bg2);
+    }
+    .order-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 60px;
+      align-items: start;
+    }
+    .order-info {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .order-info h3 { font-size: 1.6rem; }
+    .order-info p { color: var(--text2); line-height: 1.8; }
+    .order-steps { display: flex; flex-direction: column; gap: 16px; }
+    .order-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .step-num {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-text { font-size: 0.9rem; color: var(--text2); line-height: 1.6; padding-top: 6px; }
+
+    .order-form {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .order-form h3 { font-size: 1.4rem; margin-bottom: 4px; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .service-hero-grid,
+      .order-wrapper { grid-template-columns: 1fr; gap: 40px; }
+      .service-page-hero { padding: 120px 0 60px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ========== NAVBAR ========== -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Dev<span style="color:var(--accent)">.</span>Portfolio</a>
+
+      <ul class="nav-links">
+        <li><a href="index.html">🏠 Bosh sahifa</a></li>
+        <li><a href="about.html">👨‍💻 Men haqimda</a></li>
+        <li class="has-dropdown">
+          <a href="index.html#services" class="dropdown-toggle">⚡ Xizmatlar <span class="arrow">▼</span></a>
+          <div class="dropdown-menu">
+            <a href="service.html?type=telegram-bot"><span class="dropdown-icon">🤖</span>Telegram Bot Yaratish</a>
+            <a href="service.html?type=web-sayt"><span class="dropdown-icon">🌐</span>Web Sayt Yaratish</a>
+            <a href="service.html?type=rest-api"><span class="dropdown-icon">⚙️</span>REST API Ishlab Chiqish</a>
+            <a href="service.html?type=malumotlar-bazasi"><span class="dropdown-icon">🗄️</span>Ma'lumotlar Bazasi</a>
+            <a href="service.html?type=docker"><span class="dropdown-icon">🐳</span>Docker & Deployment</a>
+            <a href="service.html?type=qollab-quvvatlash"><span class="dropdown-icon">🔧</span>Qo'llab-Quvvatlash</a>
+          </div>
+        </li>
+        <li><a href="index.html#projects">🚀 Loyihalar</a></li>
+        <li><a href="index.html#articles">✍️ Maqolalar</a></li>
+        <li><a href="index.html#contact">📬 Bog'lanish</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div id="mobile-menu" class="mobile-menu">
+    <a href="index.html">🏠 Bosh sahifa</a>
+    <a href="about.html">👨‍💻 Men haqimda</a>
+    <a href="index.html#services" id="mobile-services-toggle" class="mobile-dropdown-toggle">⚡ Xizmatlar <span class="arrow" style="font-size:0.6rem;">▼</span></a>
+    <div id="mobile-services-menu" class="mobile-dropdown">
+      <a href="service.html?type=telegram-bot">🤖 Telegram Bot Yaratish</a>
+      <a href="service.html?type=web-sayt">🌐 Web Sayt Yaratish</a>
+      <a href="service.html?type=rest-api">⚙️ REST API Ishlab Chiqish</a>
+      <a href="service.html?type=malumotlar-bazasi">🗄️ Ma'lumotlar Bazasi</a>
+      <a href="service.html?type=docker">🐳 Docker & Deployment</a>
+      <a href="service.html?type=qollab-quvvatlash">🔧 Qo'llab-Quvvatlash</a>
+    </div>
+    <a href="index.html#projects">🚀 Loyihalar</a>
+    <a href="index.html#articles">✍️ Maqolalar</a>
+    <a href="index.html#contact">📬 Bog'lanish</a>
+  </div>
+</nav>
+
+<!-- ========== DYNAMIC CONTENT ========== -->
+<div id="service-page-root"></div>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo">Dev<span style="color:var(--accent)">.</span>Portfolio</div>
+      <nav class="footer-links">
+        <a href="index.html">Bosh sahifa</a>
+        <a href="about.html">Men haqimda</a>
+        <a href="index.html#services">Xizmatlar</a>
+        <a href="index.html#projects">Loyihalar</a>
+        <a href="index.html#contact">Bog'lanish</a>
+      </nav>
+      <div class="footer-socials">
+        <a href="https://t.me/yourusername" class="social-btn" title="Telegram" target="_blank">✈️</a>
+        <a href="https://github.com/yourgithub" class="social-btn" title="GitHub" target="_blank">💻</a>
+        <a href="https://linkedin.com/in/yourprofile" class="social-btn" title="LinkedIn" target="_blank">💼</a>
+        <a href="mailto:sardor@example.com" class="social-btn" title="Email">📧</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 <strong>Sardor Rahimov</strong> — Barcha huquqlar himoyalangan 🔒 | Muhabbat bilan yaratilgan 💜</p>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+// ==========================================
+// SERVICE PAGE — Xizmat ma'lumotlari
+// ==========================================
+
+const SERVICES = {
+  'telegram-bot': {
+    icon: '🤖',
+    title: 'Telegram Bot Yaratish',
+    desc: 'Biznesingiz uchun professional Telegram botlar — to\'lov tizimi, admin panel, xabar yuborish, buyurtma qabul qilish va boshqa funksiyalar bilan. Aiogram 3 yoki python-telegram-bot yordamida yoziladi.',
+    price: '$80 dan boshlab',
+    features: [
+      { icon: '💳', title: 'To\'lov tizimi', desc: 'Click, Payme, Uzum to\'lov tizimlari bilan integratsiya' },
+      { icon: '🛠️', title: 'Admin panel', desc: 'Mahsulot, buyurtma va foydalanuvchilarni boshqarish' },
+      { icon: '📩', title: 'Mass xabar', desc: 'Barcha foydalanuvchilarga avtomatik xabar yuborish' },
+      { icon: '🗄️', title: 'Ma\'lumotlar bazasi', desc: 'PostgreSQL yoki SQLite bilan saqlash' },
+    ],
+    packages: [
+      { name: 'Boshlang\'ich', price: '$80', period: '', features: ['Asosiy buyurtma bot', 'Oddiy admin panel', '1 til (O\'zbekcha)', '3 kunlik qo\'llab-quvvatlash'] },
+      { name: 'Standard', price: '$200', period: '', popular: true, features: ['To\'lov tizimi (Click/Payme)', 'Kengaytirilgan admin panel', 'Ko\'p tilli', 'Statistika', '1 oylik qo\'llab-quvvatlash'] },
+      { name: 'Premium', price: '$450', period: '', features: ['Barcha Standard imkoniyatlar', 'CRM integratsiyasi', 'Maxsus funksiyalar', 'Server o\'rnatish', '3 oylik qo\'llab-quvvatlash'] },
+    ],
+    steps: [
+      'Bot funktsiyalari haqida gaplashamiz va texnik vazifa tuzamiz',
+      'Ishlab chiqish boshlanadi — 3—7 ish kuni davom etadi',
+      'Test versiya taqdim etiladi, fikr-mulohaza olinadi',
+      'Tayyor bot serverga o\'rnatiladi va topshiriladi',
+    ]
+  },
+  'web-sayt': {
+    icon: '🌐',
+    title: 'Web Sayt Yaratish',
+    desc: 'Zamonaviy, tezkor va chiroyli web saytlar. Landing page, korporativ sayt, onlayn do\'kon — Django backend va zamonaviy frontend bilan to\'liq yechim.',
+    price: '$150 dan boshlab',
+    features: [
+      { icon: '📱', title: 'Responsiv dizayn', desc: 'Telefon, planshet va kompyuterlarda to\'g\'ri ko\'rinish' },
+      { icon: '🚀', title: 'Tezkor ishlash', desc: 'Optimallashtirilgan kod va rasmlar bilan tez yuklash' },
+      { icon: '🔍', title: 'SEO', desc: 'Qidiruv tizimlari uchun optimizatsiya' },
+      { icon: '🔒', title: 'Xavfsizlik', desc: 'SSL sertifikat va himoyalangan serverlar' },
+    ],
+    packages: [
+      { name: 'Landing', price: '$150', period: '', features: ['1 sahifali sayt', 'Responsiv dizayn', 'Aloqa formasi', '1 oylik qo\'llab-quvvatlash'] },
+      { name: 'Korporativ', price: '$350', period: '', popular: true, features: ['5—10 sahifa', 'Admin panel', 'Blog/Yangiliklar', 'SEO optimizatsiya', '3 oylik qo\'llab-quvvatlash'] },
+      { name: 'E-commerce', price: '$700', period: '', features: ['Onlayn do\'kon', 'To\'lov tizimi', 'Mahsulot katalogi', 'Foydalanuvchi profili', '6 oylik qo\'llab-quvvatlash'] },
+    ],
+    steps: [
+      'Loyiha maqsadi, dizayn stili va sahifalar muhokama qilinadi',
+      'Dizayn maketi tayyorlanadi va tasdiqlash uchun taqdim etiladi',
+      'Dasturlash bosqichi — 7—14 ish kuni',
+      'Test va joylash, domen + hosting bilan topshirish',
+    ]
+  },
+  'rest-api': {
+    icon: '⚙️',
+    title: 'REST API Ishlab Chiqish',
+    desc: 'Skalyabel va xavfsiz REST API — mobil ilovalar, Telegram botlar yoki boshqa frontendlar uchun. Django REST Framework bilan professional yechim.',
+    price: '$120 dan boshlab',
+    features: [
+      { icon: '🔑', title: 'JWT Autentifikatsiya', desc: 'Xavfsiz token asosidagi foydalanuvchi tizimi' },
+      { icon: '📖', title: 'Swagger hujjat', desc: 'Avtomatik API hujjatlash va test interfeysi' },
+      { icon: '📦', title: 'Versiyalash', desc: 'API versiyalarini to\'g\'ri boshqarish (v1, v2)' },
+      { icon: '⚡', title: 'Tezlar', desc: 'Caching va optimizatsiya bilan yuqori unumdorlik' },
+    ],
+    packages: [
+      { name: 'Mini API', price: '$120', period: '', features: ['5 tagacha endpoint', 'JWT auth', 'Swagger hujjat', '2 haftalik qo\'llab-quvvatlash'] },
+      { name: 'Standard', price: '$280', period: '', popular: true, features: ['20 tagacha endpoint', 'JWT + ruxsatlar', 'Caching (Redis)', 'Filter & Search', '1 oylik qo\'llab-quvvatlash'] },
+      { name: 'Enterprise', price: '$600', period: '', features: ['Cheksiz endpointlar', 'Mikroservislar', 'CI/CD pipeline', 'Monitoring', '3 oylik qo\'llab-quvvatlash'] },
+    ],
+    steps: [
+      'API endpointlari, modellar va biznes mantiq muhokama qilinadi',
+      'Ma\'lumotlar bazasi sxemasi loyihalashtiriladi',
+      'Ishlab chiqish bosqichi — 5—10 ish kuni',
+      'Test, hujjatlash va topshirish',
+    ]
+  },
+  'malumotlar-bazasi': {
+    icon: '🗄️',
+    title: 'Ma\'lumotlar Bazasi',
+    desc: 'PostgreSQL, SQLite yoki MongoDB bilan ma\'lumotlar bazasini loyihalash, optimizatsiya qilish va boshqarish. Django ORM yoki raw SQL bilan.',
+    price: '$100 dan boshlab',
+    features: [
+      { icon: '📐', title: 'Modellashtirish', desc: 'To\'g\'ri ma\'lumotlar sxemasi va munosabatlarni loyihalash' },
+      { icon: '⚡', title: 'Optimizatsiya', desc: 'Sekin so\'rovlarni tezlashtirish, indekslar qo\'shish' },
+      { icon: '🔄', title: 'Migratsiya', desc: 'Xavfsiz ma\'lumotlar ko\'chirish va yangilash' },
+      { icon: '💾', title: 'Backup', desc: 'Avtomatik zaxiralash tizimini sozlash' },
+    ],
+    packages: [
+      { name: 'Audit', price: '$100', period: '', features: ['Mavjud bazani tahlil', 'Hisobot taqdimoti', 'Tavsiyalar ro\'yxati', 'Konsultatsiya'] },
+      { name: 'Optimizatsiya', price: '$220', period: '', popular: true, features: ['To\'liq tahlil', 'Indekslar qo\'shish', 'So\'rovlarni optimallashtirish', 'Backup sozlash'] },
+      { name: 'To\'liq yechim', price: '$420', period: '', features: ['Yangi baza loyihalash', 'Django modellar', 'Migratsiya', 'Monitoring sozlash'] },
+    ],
+    steps: [
+      'Mavjud tizim yoki yangi loyiha talablari tahlil qilinadi',
+      'Baza sxemasi chiziladi va tasdiqlanadi',
+      'Ishlab chiqish va optimizatsiya — 3—7 ish kuni',
+      'Test va hujjat bilan topshirish',
+    ]
+  },
+  'docker': {
+    icon: '🐳',
+    title: 'Docker & Deployment',
+    desc: 'Loyihangizni Docker bilan konteynerlashtirish va serverga joylash. VPS, DigitalOcean yoki boshqa platformalarda ishonchli ishga tushirish.',
+    price: '$100 dan boshlab',
+    features: [
+      { icon: '🐳', title: 'Docker', desc: 'Docker va Docker Compose bilan konteynerlashtirish' },
+      { icon: '🌐', title: 'Nginx', desc: 'Nginx teskari proksi va yukni taqsimlash' },
+      { icon: '🔒', title: 'SSL', desc: 'Let\'s Encrypt bilan bepul SSL sertifikat' },
+      { icon: '🔁', title: 'CI/CD', desc: 'GitHub Actions bilan avtomatik joylash' },
+    ],
+    packages: [
+      { name: 'Asosiy', price: '$100', period: '', features: ['Server sozlash', 'Nginx + SSL', 'Muhit o\'zgaruvchilari', '1 ta ilova'] },
+      { name: 'Docker', price: '$220', period: '', popular: true, features: ['Docker Compose', 'Nginx + SSL', 'PostgreSQL konteyner', 'Redis', 'Backup skriptlari'] },
+      { name: 'CI/CD', price: '$380', period: '', features: ['Barcha Docker imkoniyatlar', 'GitHub Actions', 'Monitoring (Grafana)', 'Avtomatik deploy', 'Hujjatlash'] },
+    ],
+    steps: [
+      'Server infratuzilmasi va talablar muhokama qilinadi',
+      'Docker fayllari va konfiguratsiyalar tayyorlanadi',
+      'Server sozlash va deploy — 2—5 ish kuni',
+      'Test, monitoring va hujjat bilan topshirish',
+    ]
+  },
+  'qollab-quvvatlash': {
+    icon: '🔧',
+    title: 'Qo\'llab-Quvvatlash',
+    desc: 'Mavjud loyihangizni modernizatsiya qilish, xatolarni tuzatish, tezlikni oshirish va yangi funksiyalar qo\'shish. Tezkor javob va sifatli natija.',
+    price: '$50 dan boshlab',
+    features: [
+      { icon: '🐛', title: 'Bug Fixes', desc: 'Xatolarni tez aniqlash va tuzatish' },
+      { icon: '🚀', title: 'Performance', desc: 'Sahifa tezligi va serverdan yuklashni yaxshilash' },
+      { icon: '🔄', title: 'Refaktoring', desc: 'Kodning tozalanishi va arxitektura yaxshilanishi' },
+      { icon: '🆕', title: 'Yangi funksiyalar', desc: 'Mavjud loyihaga yangi imkoniyatlar qo\'shish' },
+    ],
+    packages: [
+      { name: 'Bug Fix', price: '$50', period: '/soat', features: ['Xato tuzatish', 'Kichik o\'zgarishlar', 'Tezkor javob (24 soat)', 'Hisobot'] },
+      { name: 'Oylik', price: '$250', period: '/oy', popular: true, features: ['20 soat ish', 'Bug fixes', 'Kichik yangi funksiyalar', 'Haftalik hisobot', 'Ustuvor javob (4 soat)'] },
+      { name: 'Intensiv', price: '$500', period: '/oy', features: ['50 soat ish', 'Barcha Oylik imkoniyatlar', 'Performance audit', 'Katta yangi funksiyalar', '24/7 qo\'llab-quvvatlash'] },
+    ],
+    steps: [
+      'Muammo yoki yangi funksiya talablari tavsiflanadi',
+      'Baholash va narx kelishiladi',
+      'Ish boshlanadi va jarayon kuzatiladi',
+      'Tayyor natija ko\'rsatiladi va tasdiqlash olinadi',
+    ]
+  }
+};
+
+// ---- Load service page ----
+function loadServicePage() {
+  const params = new URLSearchParams(window.location.search);
+  const type = params.get('type') || 'telegram-bot';
+  const svc = SERVICES[type];
+
+  if (!svc) {
+    document.getElementById('service-page-root').innerHTML = `
+      <section style="padding:140px 0; text-align:center;">
+        <div class="container">
+          <div style="font-size:4rem; margin-bottom:16px;">🔍</div>
+          <h2 class="section-title">Xizmat topilmadi</h2>
+          <p style="color:var(--text2); margin:16px 0 32px;">Bunday xizmat mavjud emas.</p>
+          <a href="index.html#services" class="btn btn-primary">⬅ Xizmatlarga qaytish</a>
+        </div>
+      </section>`;
+    return;
+  }
+
+  // Update page title
+  document.title = svc.title + ' — Sardor Rahimov';
+
+  const packagesHTML = svc.packages.map(p => `
+    <div class="package-card ${p.popular ? 'popular' : ''}">
+      ${p.popular ? '<div class="popular-badge">⭐ Eng Mashhur</div>' : ''}
+      <div class="package-name">${p.name}</div>
+      <div class="package-price">${p.price}<span> ${p.period}</span></div>
+      <ul class="package-features">
+        ${p.features.map(f => `<li>${f}</li>`).join('')}
+      </ul>
+      <a href="#order-form" class="btn ${p.popular ? 'btn-primary' : 'btn-outline'}" style="margin-top:auto; text-align:center; justify-content:center;">
+        📋 Buyurtma berish
+      </a>
+    </div>`).join('');
+
+  const featuresHTML = svc.features.map(f => `
+    <div class="svc-feature-card reveal">
+      <div class="svc-feature-icon">${f.icon}</div>
+      <h4>${f.title}</h4>
+      <p>${f.desc}</p>
+    </div>`).join('');
+
+  const stepsHTML = svc.steps.map((s, i) => `
+    <div class="order-step">
+      <div class="step-num">${i + 1}</div>
+      <div class="step-text">${s}</div>
+    </div>`).join('');
+
+  document.getElementById('service-page-root').innerHTML = `
+    <!-- HERO -->
+    <section class="service-page-hero">
+      <div class="container">
+        <div class="service-hero-grid">
+          <div class="reveal">
+            <div class="service-big-icon">${svc.icon}</div>
+            <div class="section-tag">⚡ Xizmat</div>
+            <h1 class="service-hero-title">${svc.title}</h1>
+            <p class="service-hero-desc">${svc.desc}</p>
+            <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+              <div class="service-price-badge">💰 ${svc.price}</div>
+              <a href="#order-form" class="btn btn-primary">📋 Buyurtma berish</a>
+            </div>
+          </div>
+          <div class="reveal" style="display:flex; flex-direction:column; gap:12px;">
+            <div style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:28px;">
+              <h3 style="margin-bottom:16px; font-size:1.1rem;">Nima olasiz?</h3>
+              ${svc.features.map(f => `
+                <div style="display:flex; align-items:center; gap:12px; padding:10px 0; border-bottom:1px solid var(--border);">
+                  <span style="font-size:1.3rem;">${f.icon}</span>
+                  <div>
+                    <div style="font-weight:600; font-size:0.9rem;">${f.title}</div>
+                    <div style="font-size:0.8rem; color:var(--text2);">${f.desc}</div>
+                  </div>
+                </div>`).join('')}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="service-features-section">
+      <div class="container">
+        <div class="section-header center">
+          <div class="section-tag">✨ Imkoniyatlar</div>
+          <h2 class="section-title">Nima taqqoslab olamiz?</h2>
+        </div>
+        <div class="service-features-grid">${featuresHTML}</div>
+      </div>
+    </section>
+
+    <!-- PACKAGES -->
+    <section class="service-packages-section">
+      <div class="container">
+        <div class="section-header center">
+          <div class="section-tag">💰 Paketlar</div>
+          <h2 class="section-title">Narxlar va Paketlar</h2>
+          <p class="section-subtitle">O'z ehtiyojingizga mos paketni tanlang</p>
+        </div>
+        <div class="packages-grid">${packagesHTML}</div>
+      </div>
+    </section>
+
+    <!-- ORDER -->
+    <section class="order-section" id="order-form">
+      <div class="container">
+        <div class="order-wrapper">
+          <div class="order-info reveal">
+            <div>
+              <div class="section-tag">📋 Buyurtma</div>
+              <h3>Loyihangizni boshlaylik!</h3>
+              <p>Quyidagi formani to'ldiring, 24 soat ichida javob beraman va bepul konsultatsiya o'tkazamiz.</p>
+            </div>
+            <div class="order-steps">
+              <h4 style="font-size:1rem; margin-bottom:4px;">Jarayon:</h4>
+              ${stepsHTML}
+            </div>
+            <div style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:20px;">
+              <p style="font-weight:600; margin-bottom:8px;">📞 Tezkor bog'lanish:</p>
+              <p style="font-size:0.9rem; color:var(--text2);">Telegram: <a href="https://t.me/yourusername" style="color:var(--primary);">@yourusername</a><br>
+              Email: <a href="mailto:sardor@example.com" style="color:var(--primary);">sardor@example.com</a></p>
+            </div>
+          </div>
+
+          <form id="order-form-el" class="order-form reveal">
+            <div>
+              <h3>Buyurtma Formasi</h3>
+              <p style="color:var(--text2); font-size:0.9rem;">Barcha maydonlarni to'ldiring</p>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="o-name">Ismingiz *</label>
+                <input type="text" id="o-name" name="name" placeholder="Sardor Rahimov" required />
+              </div>
+              <div class="form-group">
+                <label for="o-phone">Telefon / Telegram *</label>
+                <input type="text" id="o-phone" name="phone" placeholder="+998 90 123 45 67" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="o-email">Email</label>
+              <input type="email" id="o-email" name="email" placeholder="sardor@example.com" />
+            </div>
+
+            <div class="form-group">
+              <label for="o-service">Xizmat turi</label>
+              <select id="o-service" name="service">
+                <option value="telegram-bot" ${type==='telegram-bot'?'selected':''}>🤖 Telegram Bot Yaratish</option>
+                <option value="web-sayt" ${type==='web-sayt'?'selected':''}>🌐 Web Sayt Yaratish</option>
+                <option value="rest-api" ${type==='rest-api'?'selected':''}>⚙️ REST API Ishlab Chiqish</option>
+                <option value="malumotlar-bazasi" ${type==='malumotlar-bazasi'?'selected':''}>🗄️ Ma'lumotlar Bazasi</option>
+                <option value="docker" ${type==='docker'?'selected':''}>🐳 Docker & Deployment</option>
+                <option value="qollab-quvvatlash" ${type==='qollab-quvvatlash'?'selected':''}>🔧 Qo'llab-Quvvatlash</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="o-budget">Taxminiy budjet</label>
+              <select id="o-budget" name="budget">
+                <option value="">Tanlang...</option>
+                <option>$50 – $150</option>
+                <option>$150 – $350</option>
+                <option>$350 – $700</option>
+                <option>$700+</option>
+                <option>Muhokama qilamiz</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="o-desc">Loyiha haqida *</label>
+              <textarea id="o-desc" name="desc" rows="5" placeholder="Loyihangiz haqida batafsil aytib bering — maqsad, funksiyalar, o'xshash saytlar..." required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="o-deadline">Muddat</label>
+              <select id="o-deadline" name="deadline">
+                <option value="">Tanlang...</option>
+                <option>Imkon qadar tez (1—2 hafta)</option>
+                <option>1 oy ichida</option>
+                <option>2—3 oy</option>
+                <option>Shoshilmaydi</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="justify-content:center;">
+              <span>📋</span> Buyurtma Yuborish
+            </button>
+            <p id="order-msg" style="text-align:center; font-size:0.9rem;"></p>
+          </form>
+        </div>
+      </div>
+    </section>`;
+
+  // Init scroll reveal for new elements
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    el.dataset.delay = (i % 4) * 80;
+    revealObserver.observe(el);
+  });
+
+  // Order form submit
+  const orderFormEl = document.getElementById('order-form-el');
+  const orderMsg = document.getElementById('order-msg');
+  if (orderFormEl) {
+    orderFormEl.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const btn = orderFormEl.querySelector('button[type="submit"]');
+      const orig = btn.innerHTML;
+      btn.innerHTML = '<span>⏳</span> Yuborilmoqda...';
+      btn.disabled = true;
+      setTimeout(() => {
+        btn.innerHTML = orig;
+        btn.disabled = false;
+        orderMsg.innerHTML = '✅ Buyurtmangiz qabul qilindi! 24 soat ichida aloqaga chiqamiz.';
+        orderMsg.style.color = 'var(--primary-light)';
+        orderFormEl.reset();
+        // Re-set service select
+        document.getElementById('o-service').value = type;
+        setTimeout(() => { orderMsg.textContent = ''; }, 6000);
+      }, 1800);
+    });
+  }
+}
+
+// Scroll reveal observer (referenced from script.js global)
+loadServicePage();
+</script>
+</body>
+</html>

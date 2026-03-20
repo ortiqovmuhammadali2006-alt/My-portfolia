@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — Full-stack Developer</title>
+  <meta name="description" content="Men — Telegram bot, web sayt va REST API yaratuvchi Full-stack Developer. Loyihalarim, xizmatlarim va men bilan bog'lanish." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>" />
+</head>
+<body>
+
+<!-- ========== NAVBAR ========== -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">Dev<span style="color:var(--accent)">.</span>Portfolio</a>
+
+      <ul class="nav-links">
+        <li><a href="#hero">🏠 Bosh sahifa</a></li>
+        <li><a href="about.html">👨‍💻 Men haqimda</a></li>
+        <li class="has-dropdown">
+          <a href="#services" class="dropdown-toggle">⚡ Xizmatlar <span class="arrow">▼</span></a>
+          <div class="dropdown-menu">
+            <a href="service.html?type=telegram-bot"><span class="dropdown-icon">🤖</span>Telegram Bot Yaratish</a>
+            <a href="service.html?type=web-sayt"><span class="dropdown-icon">🌐</span>Web Sayt Yaratish</a>
+            <a href="service.html?type=rest-api"><span class="dropdown-icon">⚙️</span>REST API Ishlab Chiqish</a>
+            <a href="service.html?type=malumotlar-bazasi"><span class="dropdown-icon">🗄️</span>Ma'lumotlar Bazasi</a>
+            <a href="service.html?type=docker"><span class="dropdown-icon">🐳</span>Docker & Deployment</a>
+            <a href="service.html?type=qollab-quvvatlash"><span class="dropdown-icon">🔧</span>Qo'llab-Quvvatlash</a>
+          </div>
+        </li>
+        <li><a href="#projects">🚀 Loyihalar</a></li>
+        <li><a href="#articles">✍️ Maqolalar</a></li>
+        <li><a href="#contact">📬 Bog'lanish</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div id="mobile-menu" class="mobile-menu">
+    <a href="#hero">🏠 Bosh sahifa</a>
+    <a href="about.html">👨‍💻 Men haqimda</a>
+    <a href="#services" id="mobile-services-toggle" class="mobile-dropdown-toggle">⚡ Xizmatlar <span class="arrow" style="font-size:0.6rem;">▼</span></a>
+    <div id="mobile-services-menu" class="mobile-dropdown">
+      <a href="service.html?type=telegram-bot">🤖 Telegram Bot Yaratish</a>
+      <a href="service.html?type=web-sayt">🌐 Web Sayt Yaratish</a>
+      <a href="service.html?type=rest-api">⚙️ REST API Ishlab Chiqish</a>
+      <a href="service.html?type=malumotlar-bazasi">🗄️ Ma'lumotlar Bazasi</a>
+      <a href="service.html?type=docker">🐳 Docker & Deployment</a>
+      <a href="service.html?type=qollab-quvvatlash">🔧 Qo'llab-Quvvatlash</a>
+    </div>
+    <a href="#projects">🚀 Loyihalar</a>
+    <a href="#articles">✍️ Maqolalar</a>
+    <a href="#contact">📬 Bog'lanish</a>
+  </div>
+</nav>
+
+<!-- ========== HERO ========== -->
+<section id="hero">
+  <div class="hero-blob hero-blob-1"></div>
+  <div class="hero-blob hero-blob-2"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-badge">Ishga tayyor ✅</div>
+
+        <h1 class="hero-title">
+          Salom, men <br />
+          <span class="name">Sardor Rahimov</span>
+        </h1>
+        <h2 style="font-size:1.4rem; font-weight:600; color:var(--primary-light); min-height:2rem;">
+          <span id="typed-text"></span><span style="animation:pulse 1s infinite;color:var(--accent);">|</span>
+        </h2>
+
+        <p class="hero-subtitle">
+          Telegram botlar, zamonaviy web saytlar va kuchli REST API'lar yarataman.
+          Sizning g'oyangizni ishchi mahsulotga aylantirishga yordam beraman.
+        </p>
+
+        <div class="hero-tech-tags">
+          <span class="tech-tag">Python 🐍</span>
+          <span class="tech-tag">Django</span>
+          <span class="tech-tag">Telegram Bot</span>
+          <span class="tech-tag">REST API</span>
+          <span class="tech-tag">JavaScript</span>
+          <span class="tech-tag">PostgreSQL</span>
+          <span class="tech-tag">Docker</span>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">📬 Bog'lanish</a>
+          <a href="#projects" class="btn btn-outline">🚀 Loyihalarim</a>
+          <a href="#" class="btn btn-ghost">📄 CV yuklab olish</a>
+        </div>
+      </div>
+
+      <!-- Hero Image -->
+      <div class="hero-image">
+        <div class="hero-img-ring">
+          <img src="profile.png" alt="Sardor Rahimov — Developer" id="hero-img" />
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-card top-right">
+            <span class="stat-icon">🤖</span>
+            <div>
+              <div class="stat-num">20+</div>
+              <div class="stat-label">Telegram Bot</div>
+            </div>
+          </div>
+          <div class="stat-card bottom-left">
+            <span class="stat-icon">🌐</span>
+            <div>
+              <div class="stat-num">15+</div>
+              <div class="stat-label">Web Sayt</div>
+            </div>
+          </div>
+          <div class="stat-card mid-right">
+            <span class="stat-icon">⭐</span>
+            <div>
+              <div class="stat-num">3+</div>
+              <div class="stat-label">Yil tajriba</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ABOUT (alohida sahifaga ko'chirildi) ========== -->
+<section id="about" style="padding: 80px 0; text-align: center;">
+  <div class="container">
+    <div class="section-header center reveal">
+      <div class="section-tag">👨‍💻 Men haqimda</div>
+      <h2 class="section-title">Kim men?</h2>
+      <p class="section-subtitle">Bu qism alohida sahifaga ko'chirildi</p>
+    </div>
+    <div style="margin-top: 32px;" class="reveal">
+      <a href="about.html" class="btn btn-primary" style="font-size: 1rem; padding: 14px 36px;">
+        👨‍💻 Men haqimda sahifasiga o'tish →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SERVICES ========== -->
+<section id="services">
+  <div class="container">
+    <div class="section-header center reveal">
+      <div class="section-tag">⚡ Xizmatlar</div>
+      <h2 class="section-title">Nimalarda yordam bera olaman?</h2>
+      <p class="section-subtitle">Har bir loyihaga individual yondashuv va sifatli natija kafolatlayman</p>
+    </div>
+
+    <div class="services-grid">
+
+      <div class="service-card reveal">
+        <div class="service-icon">🤖</div>
+        <h3>Telegram Bot Yaratish</h3>
+        <p>Biznesingiz uchun professional Telegram botlar — to'lov tizimi, admin panel, xabar yuborish, buyurtma qabul qilish va boshqa funksiyalar bilan.</p>
+        <ul class="service-features">
+          <li>Aiogram / Python-telegram-bot</li>
+          <li>To'lov tizimi (Click, Payme)</li>
+          <li>Admin boshqaruv paneli</li>
+          <li>Ma'lumotlar bazasi integratsiyasi</li>
+        </ul>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon">🌐</div>
+        <h3>Web Sayt Yaratish</h3>
+        <p>Zamonaviy, tezkor va chiroyli web saytlar. Landing page, korporativ sayt, onlayn do'kon — Django backend bilan to'liq yechim.</p>
+        <ul class="service-features">
+          <li>Django / Python backend</li>
+          <li>Responsiv dizayn</li>
+          <li>SEO optimizatsiyasi</li>
+          <li>Server o'rnatish va qo'llab-quvvatlash</li>
+        </ul>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon">⚙️</div>
+        <h3>REST API Ishlab Chiqish</h3>
+        <p>Skalyabel va xavfsiz REST API — mobil ilovalar, Telegram botlar yoki boshqa frontendlar uchun. Django REST Framework bilan.</p>
+        <ul class="service-features">
+          <li>Django REST Framework</li>
+          <li>JWT autentifikatsiya</li>
+          <li>Swagger / OpenAPI hujjatlash</li>
+          <li>Versiyalash va kengaytirish</li>
+        </ul>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon">🗄️</div>
+        <h3>Ma'lumotlar Bazasi</h3>
+        <p>PostgreSQL, SQLite yoki MongoDB bilan ma'lumotlar bazasini loyihalash, optimizatsiya qilish va boshqarish.</p>
+        <ul class="service-features">
+          <li>PostgreSQL / SQLite</li>
+          <li>Ma'lumotlar modellash</li>
+          <li>Migratsiyalar boshqaruvi</li>
+          <li>Optimizatsiya va tezlashtirish</li>
+        </ul>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon">🐳</div>
+        <h3>Docker & Deployment</h3>
+        <p>Loyihangizni Docker bilan konteynerlashtirish va serverga joylash. VPS, DigitalOcean, Heroku yoki boshqa platformalarda.</p>
+        <ul class="service-features">
+          <li>Docker & Docker Compose</li>
+          <li>Nginx konfiguratsiyasi</li>
+          <li>SSL sertifikat</li>
+          <li>CI/CD pipeline</li>
+        </ul>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon">🔧</div>
+        <h3>Qo'llab-Quvvatlash</h3>
+        <p>Mavjud loyihangizni modernizatsiya qilish, xatolarni tuzatish, tezlikni oshirish va yangi funksiyalar qo'shish.</p>
+        <ul class="service-features">
+          <li>Bug fixes va xato tuzatish</li>
+          <li>Performance optimizatsiya</li>
+          <li>Kod refaktoring</li>
+          <li>24/7 qo'llab-quvvatlash</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========== PROJECTS ========== -->
+<section id="projects">
+  <div class="container">
+    <div class="section-header center reveal">
+      <div class="section-tag">🚀 Loyihalar</div>
+      <h2 class="section-title">So'nggi loyihalarim</h2>
+      <p class="section-subtitle">Real mijozlar va shaxsiy loyihalarimdan namunalar</p>
+    </div>
+
+    <div class="projects-grid">
+
+      <div class="project-card reveal">
+        <div class="project-img">
+          🤖
+          <div class="project-overlay">
+            <a href="#" class="btn btn-primary" style="padding:8px 18px; font-size:0.8rem;">🔗 Demo</a>
+            <a href="#" class="btn btn-outline" style="padding:8px 18px; font-size:0.8rem; color:#fff; border-color:#fff;">📁 GitHub</a>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-tags">
+            <span class="project-tag">Python</span>
+            <span class="project-tag">Aiogram</span>
+            <span class="project-tag">PostgreSQL</span>
+          </div>
+          <h3>E-commerce Telegram Bot</h3>
+          <p>Onlayn do'kon uchun Telegram bot — mahsulot katalogi, savat, Click/Payme to'lov, kuryer kuzatuvi va admin panel bilan.</p>
+          <div class="project-links">
+            <a href="#" class="btn btn-primary" style="padding:8px 18px; font-size:0.8rem;">🔗 Demo ko'rish</a>
+            <a href="#" class="btn btn-ghost" style="padding:8px 18px; font-size:0.8rem;">📁 GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-img" style="background:linear-gradient(135deg,#dbeafe,#ede9fe);">
+          🌐
+          <div class="project-overlay">
+            <a href="#" class="btn btn-primary" style="padding:8px 18px; font-size:0.8rem;">🔗 Demo</a>
+            <a href="#" class="btn btn-outline" style="padding:8px 18px; font-size:0.8rem; color:#fff; border-color:#fff;">📁 GitHub</a>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-tags">
+            <span class="project-tag">Django</span>
+            <span class="project-tag">REST API</span>
+            <span class="project-tag">JWT</span>
+          </div>
+          <h3>Portfolio REST API Backend</h3>
+          <p>Portfolio sayt uchun to'liq REST API — blog posts, loyihalar, CV ma'lumotlari, auth, va admin boshqaruvi bilan.</p>
+          <div class="project-links">
+            <a href="#" class="btn btn-primary" style="padding:8px 18px; font-size:0.8rem;">🔗 Demo ko'rish</a>
+            <a href="#" class="btn btn-ghost" style="padding:8px 18px; font-size:0.8rem;">📁 GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-img" style="background:linear-gradient(135deg,#dcfce7,#d1fae5);">
+          📊
+          <div class="project-overlay">
+            <a href="#" class="btn btn-primary" style="padding:8px 18px; font-size:0.8rem;">🔗 Demo</a>
+            <a href="#" class="btn btn-outline" style="padding:8px 18px; font-size:0.8rem; color:#fff; border-color:#fff;">📁 GitHub</a>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-tags">
+            <span class="project-tag">Django</span>
+            <span class="project-tag">Chart.js</span>
+            <span class="project-tag">Docker</span>
+          </div>
+          <h3>CRM Tizimi</h3>
+          <p>Kichik biznes uchun CRM — mijozlar boshqaruvi, buyurtmalar kuzatuvi, statistika va hisobotlar.</p>
+          <div class="project-links">
+            <a href="#" class="btn btn-primary" style="padding:8px 18px; font-size:0.8rem;">🔗 Demo ko'rish</a>
+            <a href="#" class="btn btn-ghost" style="padding:8px 18px; font-size:0.8rem;">📁 GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-img" style="background:linear-gradient(135deg,#fef3c7,#fde68a);">
+          🎓
+          <div class="project-overlay">
+            <a href="#" class="btn btn-primary" style="padding:8px 18px; font-size:0.8rem;">🔗 Demo</a>
+            <a href="#" class="btn btn-outline" style="padding:8px 18px; font-size:0.8rem; color:#fff; border-color:#fff;">📁 GitHub</a>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-tags">
+            <span class="project-tag">Python</span>
+            <span class="project-tag">Aiogram</span>
+            <span class="project-tag">SQLite</span>
+          </div>
+          <h3>Online Ta'lim Bot</h3>
+          <p>O'quvchilar uchun Telegram kurs boti — darsliklar, testlar, hisobotlar va o'qituvchi admin paneli.</p>
+          <div class="project-links">
+            <a href="#" class="btn btn-primary" style="padding:8px 18px; font-size:0.8rem;">🔗 Demo ko'rish</a>
+            <a href="#" class="btn btn-ghost" style="padding:8px 18px; font-size:0.8rem;">📁 GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-img" style="background:linear-gradient(135deg,#fce7f3,#f5d0fe);">
+          🏪
+          <div class="project-overlay">
+            <a href="#" class="btn btn-primary" style="padding:8px 18px; font-size:0.8rem;">🔗 Demo</a>
+            <a href="#" class="btn btn-outline" style="padding:8px 18px; font-size:0.8rem; color:#fff; border-color:#fff;">📁 GitHub</a>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-tags">
+            <span class="project-tag">Django</span>
+            <span class="project-tag">Stripe</span>
+            <span class="project-tag">Redis</span>
+          </div>
+          <h3>Online Do'kon (E-commerce)</h3>
+          <p>To'liq e-commerce platforma — mahsulotlar, kategorizatsiya, to'lov, foydalanuvchi profili va admin.</p>
+          <div class="project-links">
+            <a href="#" class="btn btn-primary" style="padding:8px 18px; font-size:0.8rem;">🔗 Demo ko'rish</a>
+            <a href="#" class="btn btn-ghost" style="padding:8px 18px; font-size:0.8rem;">📁 GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-img" style="background:linear-gradient(135deg,#e0f2fe,#bae6fd);">
+          🌤️
+          <div class="project-overlay">
+            <a href="#" class="btn btn-primary" style="padding:8px 18px; font-size:0.8rem;">🔗 Demo</a>
+            <a href="#" class="btn btn-outline" style="padding:8px 18px; font-size:0.8rem; color:#fff; border-color:#fff;">📁 GitHub</a>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-tags">
+            <span class="project-tag">Python</span>
+            <span class="project-tag">OpenWeather API</span>
+            <span class="project-tag">Aiogram</span>
+          </div>
+          <h3>Ob-havo Telegram Bot</h3>
+          <p>Har kuni avtomatik ob-havo ma'lumotlari yubotuvchi Telegram bot. Shahar o'rnatish, 5 kunlik prognoz.</p>
+          <div class="project-links">
+            <a href="#" class="btn btn-primary" style="padding:8px 18px; font-size:0.8rem;">🔗 Demo ko'rish</a>
+            <a href="#" class="btn btn-ghost" style="padding:8px 18px; font-size:0.8rem;">📁 GitHub</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="text-align:center; margin-top:40px;" class="reveal">
+      <a href="#" class="btn btn-outline">📁 Barcha loyihalar GitHub'da →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ARTICLES ========== -->
+<section id="articles">
+  <div class="container">
+    <div class="section-header center reveal">
+      <div class="section-tag">✍️ Maqolalar</div>
+      <h2 class="section-title">So'nggi maqolalarim</h2>
+      <p class="section-subtitle">Dasturlash, texnologiyalar va tajribalarim haqida yozaman</p>
+    </div>
+
+    <div class="articles-grid">
+
+      <div class="article-card reveal">
+        <div class="article-cover" style="background:linear-gradient(135deg,#ede9fe,#ddd6fe);">🤖</div>
+        <div class="article-body">
+          <div class="article-meta">
+            <span class="article-category">Telegram Bot</span>
+            <span class="article-date">📅 5-Mart, 2025</span>
+          </div>
+          <h3>Aiogram 3 bilan Telegram Bot yaratish — To'liq qo'llanma</h3>
+          <p>Aiogram 3 kutubxonasi yordamida professional Telegram bot qilish — FSM, handler'lar, middleware va ko'p narsa.</p>
+          <a href="#" class="article-read">O'qish →</a>
+        </div>
+      </div>
+
+      <div class="article-card reveal">
+        <div class="article-cover" style="background:linear-gradient(135deg,#dbeafe,#bfdbfe);">⚙️</div>
+        <div class="article-body">
+          <div class="article-meta">
+            <span class="article-category">REST API</span>
+            <span class="article-date">📅 20-Fevral, 2025</span>
+          </div>
+          <h3>Django REST Framework bilan JWT Authentication</h3>
+          <p>DRF va SimpleJWT yordamida xavfsiz API autentifikatsiyasini qanday amalga oshirish haqida batafsil maqola.</p>
+          <a href="#" class="article-read">O'qish →</a>
+        </div>
+      </div>
+
+      <div class="article-card reveal">
+        <div class="article-cover" style="background:linear-gradient(135deg,#dcfce7,#bbf7d0);">🐳</div>
+        <div class="article-body">
+          <div class="article-meta">
+            <span class="article-category">DevOps</span>
+            <span class="article-date">📅 10-Yanvar, 2025</span>
+          </div>
+          <h3>Django loyihasini Docker bilan deploy qilish</h3>
+          <p>Docker va Docker Compose yordamida Django + PostgreSQL + Nginx'ni VPS serverga joylash bo'yicha real misollar.</p>
+          <a href="#" class="article-read">O'qish →</a>
+        </div>
+      </div>
+
+      <div class="article-card reveal">
+        <div class="article-cover" style="background:linear-gradient(135deg,#fef3c7,#fed7aa);">🗄️</div>
+        <div class="article-body">
+          <div class="article-meta">
+            <span class="article-category">Ma'lumotlar Bazasi</span>
+            <span class="article-date">📅 28-Dekabr, 2024</span>
+          </div>
+          <h3>PostgreSQL so'rovlarini optimallashtirish sirlari</h3>
+          <p>Django ORM'da sekin so'rovlarni aniqlash va ularni tezlashtirish uchun amaliy usullar — select_related, prefetch va boshqalar.</p>
+          <a href="#" class="article-read">O'qish →</a>
+        </div>
+      </div>
+
+      <div class="article-card reveal">
+        <div class="article-cover" style="background:linear-gradient(135deg,#fce7f3,#fbcfe8);">💳</div>
+        <div class="article-body">
+          <div class="article-meta">
+            <span class="article-category">Telegram Bot</span>
+            <span class="article-date">📅 5-Dekabr, 2024</span>
+          </div>
+          <h3>Telegram Bot'ga Payme to'lov tizimini ulash</h3>
+          <p>Aiogram bot'ga O'zbekistondagi Payme to'lov tizimini integratsiya qilish — test va ishchi muhit bilan.</p>
+          <a href="#" class="article-read">O'qish →</a>
+        </div>
+      </div>
+
+      <div class="article-card reveal">
+        <div class="article-cover" style="background:linear-gradient(135deg,#e0f2fe,#bae6fd);">🚀</div>
+        <div class="article-body">
+          <div class="article-meta">
+            <span class="article-category">Python</span>
+            <span class="article-date">📅 15-Noyabr, 2024</span>
+          </div>
+          <h3>Celery va Redis bilan asinxron vazifalar</h3>
+          <p>Django'da fon vazifalarni — email yuborish, bot xabarlar, hisobotlar — Celery va Redis yordamida amalga oshirish.</p>
+          <a href="#" class="article-read">O'qish →</a>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="text-align:center; margin-top:40px;" class="reveal">
+      <a href="#" class="btn btn-outline">✍️ Barcha maqolalar →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CONTACT ========== -->
+<section id="contact">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">📬 Bog'lanish</div>
+      <h2 class="section-title">Keling, birgalikda quraylik!</h2>
+      <p class="section-subtitle">Loyiha haqida gap qilaylik — javob 24 soat ichida beriladi</p>
+    </div>
+
+    <div class="contact-wrapper">
+
+      <div class="contact-info reveal">
+        <div>
+          <h3>Mening bilan bog'laning</h3>
+          <p>Telegram bot, web sayt yoki API loyihasi bormi? Yoki shunchaki maslahat kerakmi — bemalol yozing!</p>
+        </div>
+
+        <div class="contact-links">
+          <a href="https://t.me/yourusername" class="contact-link" target="_blank">
+            <span class="contact-link-icon">✈️</span>
+            <div>
+              <div style="font-weight:700; color:var(--text);">Telegram</div>
+              <div>@yourusername</div>
+            </div>
+          </a>
+          <a href="mailto:sardor@example.com" class="contact-link">
+            <span class="contact-link-icon">📧</span>
+            <div>
+              <div style="font-weight:700; color:var(--text);">Email</div>
+              <div>sardor@example.com</div>
+            </div>
+          </a>
+          <a href="https://github.com/yourgithub" class="contact-link" target="_blank">
+            <span class="contact-link-icon">💻</span>
+            <div>
+              <div style="font-weight:700; color:var(--text);">GitHub</div>
+              <div>github.com/yourgithub</div>
+            </div>
+          </a>
+          <a href="https://linkedin.com/in/yourprofile" class="contact-link" target="_blank">
+            <span class="contact-link-icon">💼</span>
+            <div>
+              <div style="font-weight:700; color:var(--text);">LinkedIn</div>
+              <div>linkedin.com/in/yourprofile</div>
+            </div>
+          </a>
+        </div>
+
+        <div>
+          <p style="font-weight:600; margin-bottom:12px;">Ishchi vaqt ⏰</p>
+          <p style="font-size:0.9rem;">Dushanba – Shanba: 9:00 – 22:00 (UTC+5)<br/>Yakshanba: 11:00 – 18:00</p>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <form id="contact-form" class="contact-form reveal">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Ismingiz</label>
+            <input type="text" id="name" name="name" placeholder="Sardor Rahimov" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="sardor@example.com" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="service">Xizmat turi</label>
+          <select id="service" name="service">
+            <option value="">Tanlang...</option>
+            <option>🤖 Telegram Bot</option>
+            <option>🌐 Web Sayt</option>
+            <option>⚙️ REST API</option>
+            <option>🐳 Docker / Deployment</option>
+            <option>🔧 Qo'llab-quvvatlash</option>
+            <option>💬 Maslahat</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="budget">Budjet</label>
+          <select id="budget" name="budget">
+            <option value="">Tanlang...</option>
+            <option>$50 – $200</option>
+            <option>$200 – $500</option>
+            <option>$500 – $1000</option>
+            <option>$1000+</option>
+            <option>Muhokama qilamiz</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Xabar</label>
+          <textarea id="message" name="message" placeholder="Loyiha haqida batafsil aytib bering..." required></textarea>
+        </div>
+
+        <div class="form-submit">
+          <button type="submit" class="btn btn-primary">
+            <span>📬</span> Xabar yuborish
+          </button>
+        </div>
+        <p id="form-msg"></p>
+      </form>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo">Dev<span style="color:var(--accent)">.</span>Portfolio</div>
+
+      <nav class="footer-links">
+        <a href="#hero">Bosh sahifa</a>
+        <a href="#about">Men haqimda</a>
+        <a href="#services">Xizmatlar</a>
+        <a href="#projects">Loyihalar</a>
+        <a href="#articles">Maqolalar</a>
+        <a href="#contact">Bog'lanish</a>
+      </nav>
+
+      <div class="footer-socials">
+        <a href="https://t.me/yourusername" class="social-btn" title="Telegram" target="_blank">✈️</a>
+        <a href="https://github.com/yourgithub" class="social-btn" title="GitHub" target="_blank">💻</a>
+        <a href="https://linkedin.com/in/yourprofile" class="social-btn" title="LinkedIn" target="_blank">💼</a>
+        <a href="mailto:sardor@example.com" class="social-btn" title="Email">📧</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 <strong>Sardor Rahimov</strong> — Barcha huquqlar himoyalangan 🔒 | Muhabbat bilan yaratilgan 💜</p>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

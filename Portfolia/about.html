@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Men haqimda — Sardor Rahimov</title>
+  <meta name="description" content="Sardor Rahimov haqida — Full-stack Developer, ko'nikmalar va tajriba." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>" />
+</head>
+<body>
+
+<!-- ========== NAVBAR ========== -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Dev<span style="color:var(--accent)">.</span>Portfolio</a>
+
+      <ul class="nav-links">
+        <li><a href="index.html">🏠 Bosh sahifa</a></li>
+        <li><a href="about.html" class="active">👨‍💻 Men haqimda</a></li>
+        <li class="has-dropdown">
+          <a href="index.html#services" class="dropdown-toggle">⚡ Xizmatlar <span class="arrow">▼</span></a>
+          <div class="dropdown-menu">
+            <a href="index.html#services"><span class="dropdown-icon">🤖</span>Telegram Bot Yaratish</a>
+            <a href="index.html#services"><span class="dropdown-icon">🌐</span>Web Sayt Yaratish</a>
+            <a href="index.html#services"><span class="dropdown-icon">⚙️</span>REST API Ishlab Chiqish</a>
+            <a href="index.html#services"><span class="dropdown-icon">🗄️</span>Ma'lumotlar Bazasi</a>
+            <a href="index.html#services"><span class="dropdown-icon">🐳</span>Docker & Deployment</a>
+            <a href="index.html#services"><span class="dropdown-icon">🔧</span>Qo'llab-Quvvatlash</a>
+          </div>
+        </li>
+        <li><a href="index.html#projects">🚀 Loyihalar</a></li>
+        <li><a href="index.html#articles">✍️ Maqolalar</a></li>
+        <li><a href="index.html#contact">📬 Bog'lanish</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div id="mobile-menu" class="mobile-menu">
+    <a href="index.html">🏠 Bosh sahifa</a>
+    <a href="about.html">👨‍💻 Men haqimda</a>
+    <a href="index.html#services" id="mobile-services-toggle" class="mobile-dropdown-toggle">⚡ Xizmatlar <span class="arrow" style="font-size:0.6rem;">▼</span></a>
+    <div id="mobile-services-menu" class="mobile-dropdown">
+      <a href="index.html#services">🤖 Telegram Bot Yaratish</a>
+      <a href="index.html#services">🌐 Web Sayt Yaratish</a>
+      <a href="index.html#services">⚙️ REST API Ishlab Chiqish</a>
+      <a href="index.html#services">🗄️ Ma'lumotlar Bazasi</a>
+      <a href="index.html#services">🐳 Docker & Deployment</a>
+      <a href="index.html#services">🔧 Qo'llab-Quvvatlash</a>
+    </div>
+    <a href="index.html#projects">🚀 Loyihalar</a>
+    <a href="index.html#articles">✍️ Maqolalar</a>
+    <a href="index.html#contact">📬 Bog'lanish</a>
+  </div>
+</nav>
+
+<!-- ========== ABOUT ========== -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+
+      <div class="about-img-wrap reveal">
+        <img src="profile.png" alt="Men haqimda" style="border-radius:var(--radius); width:100%; max-width:400px;" />
+        <div class="about-img-badge">
+          🔥 3+ yil<br/>tajriba
+        </div>
+      </div>
+
+      <div class="about-text reveal">
+        <div>
+          <div class="section-tag">👨‍💻 Men haqimda</div>
+          <h2 class="section-title">Kim men?</h2>
+        </div>
+
+        <p>
+          Men — Sardor Rahimov, dasturlashga qiziquvchi va professional Full-stack Developer.
+          Asosan <strong>Python, Django, Telegram Bot API</strong> va <strong>REST API</strong>
+          texnologiyalari bilan ishlayman.
+        </p>
+        <p>
+          Har bir loyihaga qattiq e'tibor beraman — kod sifatli, tezkor va kengaytiriladigan
+          bo'lishiga ishonaman. Mijoz g'oyasini haqiqiy, ishlayotgan mahsulotga
+          aylantirishdan zavqlanaman.
+        </p>
+
+        <div>
+          <h3 style="margin-bottom:16px;">Ko'nikmalar</h3>
+          <div class="skills-grid">
+            <div class="skill-item">
+              <div class="skill-info"><span>Python / Django</span><span>90%</span></div>
+              <div class="skill-bar"><div class="skill-fill" data-width="90%"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-info"><span>Telegram Bot</span><span>95%</span></div>
+              <div class="skill-bar"><div class="skill-fill" data-width="95%"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-info"><span>REST API</span><span>88%</span></div>
+              <div class="skill-bar"><div class="skill-fill" data-width="88%"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-info"><span>JavaScript</span><span>75%</span></div>
+              <div class="skill-bar"><div class="skill-fill" data-width="75%"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-info"><span>PostgreSQL</span><span>82%</span></div>
+              <div class="skill-bar"><div class="skill-fill" data-width="82%"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-info"><span>Docker</span><span>70%</span></div>
+              <div class="skill-bar"><div class="skill-fill" data-width="70%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a href="index.html#contact" class="btn btn-primary">📬 Bog'lanish</a>
+          <a href="#" class="btn btn-outline">📄 CV yuklab olish</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo">Dev<span style="color:var(--accent)">.</span>Portfolio</div>
+
+      <nav class="footer-links">
+        <a href="index.html">Bosh sahifa</a>
+        <a href="about.html">Men haqimda</a>
+        <a href="index.html#services">Xizmatlar</a>
+        <a href="index.html#projects">Loyihalar</a>
+        <a href="index.html#articles">Maqolalar</a>
+        <a href="index.html#contact">Bog'lanish</a>
+      </nav>
+
+      <div class="footer-socials">
+        <a href="https://t.me/yourusername" class="social-btn" title="Telegram" target="_blank">✈️</a>
+        <a href="https://github.com/yourgithub" class="social-btn" title="GitHub" target="_blank">💻</a>
+        <a href="https://linkedin.com/in/yourprofile" class="social-btn" title="LinkedIn" target="_blank">💼</a>
+        <a href="mailto:sardor@example.com" class="social-btn" title="Email">📧</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 <strong>Sardor Rahimov</strong> — Barcha huquqlar himoyalangan 🔒 | Muhabbat bilan yaratilgan 💜</p>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
